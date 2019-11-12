@@ -7,6 +7,7 @@
    /working    # Records here are checked for syntax only
    /to_submit  # Records here run through the full set of checks, including loading into test DB.
    /archive    # Submitted records are archived here
+```
 
 ## Curation file and ticket/card naming convention
 
@@ -61,15 +62,21 @@ e.g.
 dataset: Berck2016
 template: L1EM
 Imaging_type: TEM
+Curators: [CP, DOS, RC]  # Need convention for this - all are converted to orcids in DB
 ```
 
 #### Curation record types for adding new images:
 
-Core fields:
-  Filename: 
+Core fields [YAML]() [Example]():
+
+This columns are present in all records:
+
+```
+  filename: 
   PART_OF: 
   XREFS:
-  comments
+  comments:
+```
 
 Expression pattern [YAML]() [Example](): Specify a driver using a FlyBase feature name. Submission of this curation record will create the expression pattern node if it does not already exist.
 Split [YAML]() [Example](): Specify AD and DBD using FlyBase feature names.  Submission of this curation record will create the appropriate split expression pattern node if it does not already exist.
@@ -79,16 +86,17 @@ Anatomy [YAML]() [Example](): Specify Classification (IS_A) and reasons for clas
 
 Split [YAML]() [Example](): 
 
+Subject name; Subject ID; Relation name; Object name
 
-### Curation file - automated checking via Travis:
+The subject must an individual entity depicted in a VFB.  
 
+### Image (depicted entity) naming convention
 
-### Curation workflow
+TBA.  
 
-
-### Image naming convention
-
-TBA.  Some notes:
+Some notes: 
+ - Preserving original names of entities is essential.
+ - Sometimes there are no clear original names at the individual level - only for classes.  In these cases we need to make the names unique, consistent and informative.  The simplest way to do this is to name for type + dataset + some number if needed for uniqueness. 
 
 
 
