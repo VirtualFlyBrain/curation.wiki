@@ -25,15 +25,18 @@ Curation and images are staged for public release on our staging servers, follow
 
 Curation progress is tracked via the [DataSet staging board](https://github.com/orgs/VirtualFlyBrain/projects/6).
 
-Curation files are named {Type}_{DataSetName}_YYMMDD e.g. Anat_Berck2016_191015. Type prefix is needed as this is used by the parser to determine how to process.  DataSetName is required in order to attach curation to the correct dataset.  There must be a matching YAML file with general specification for images in the dataset.  YYMMDD is needed as there may be > 1 curation record per dataset.
+**Curation files are named:** {Type}_{DataSetName}_YYMMDD e.g. Anat_Berck2016_191015. 
+ - The type prefix is needed as this is used by the parser to determine how to process.  
+ - DataSetName is required in order to attach curation to the correct dataset.  There must be a matching YAML file with general specification for images in the dataset.  
+ - YYMMDD is needed as there may be > 1 curation record per dataset.
 
-Types:
+**Types:**
   * Expression pattern (EP): Used to load new (single driver) expression pattern images.
   * Split (Split): Used to load new split expression pattern images.;
   * Anatomy (Anat): Used to load new anatomical images (e.g. a neuron o  
   * Free (Free):  Used to extend annotation on existing images.
 
-Curation files and associated cards/tickets on the board follow the same naming convention:
+Curation cards/tickets on the board follow a similar naming convention:
 
 | Card/ticket Name | Example | Description | Project board SOP |
 | --- | --- | --- | --- |
