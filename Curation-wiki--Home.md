@@ -80,7 +80,7 @@ This columns are present in all records:
 
 Expression pattern [YAML]() [Example](): Specify a driver using a FlyBase feature name. Submission of this curation record will create the expression pattern node if it does not already exist.
 Split [YAML]() [Example](): Specify AD and DBD using FlyBase feature names.  Submission of this curation record will create the appropriate split expression pattern node if it does not already exist.
-Anatomy [YAML]() [Example](): Specify Classification (IS_A) and reasons for classification; Optionally specify driver.
+Anatomy [YAML]() [Example](): Specify Classification (IS_A) and reasons for classification; Optionally specify a driver.
 
 ### Curation record types for extending annotation on existing images:
 
@@ -88,7 +88,9 @@ Split [YAML]() [Example]():
 
 Subject name; Subject ID; Relation name; Object name
 
-The subject must an individual entity depicted in a VFB.  
+- The subject must an individual entity depicted in a VFB.  Name and ID are both required for safety.
+- The relation must be one of a standard set agreed for curation.  See documentation [TBA]()
+- The Object must be the name of an ontology term (typically FBbt - see relation documentation) or a FlyBase feature.
 
 ### Image (depicted entity) naming convention
 
