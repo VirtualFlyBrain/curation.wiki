@@ -5,13 +5,23 @@
 ```
 /records
    /working    # Records here are checked for syntax only
-   /to_submit  # Records here run through the full set of checks, including loading into test DB.
+   /to_submit  # Records here run through the full set of checks, including loading into test DB. A Jenkins job is used to load passing records from here into the KB.
    /archive    # Submitted records are archived here
 ```
 
+## Pipeline tracking and reporting:
+
+We run a number of pipelines from external datasources.  We track progress of curation through these pipelines via reports generated nightly on []().
+
+*TBA: Details individual reporting files.*
+
+## Release cycle:
+
+Curation and images are staged for public release on our staging servers, following *ad hoc* runs of the VFB pipeline.  Following pipeline runs, new content should be searchable, queryable and browsable on v2a.virtualflybrain.org.  
+
 ## Curation file and ticket/card naming convention
 
-Curation progress is tracked via a the [DataSet staging board](https://github.com/orgs/VirtualFlyBrain/projects/6).
+Curation progress is tracked via the [DataSet staging board](https://github.com/orgs/VirtualFlyBrain/projects/6).
 
 Curation files are named {Type}_{DataSetName}_YYMMDD e.g. Anat_Berck2016_191015. Type prefix is needed as this is used by the parser to determine how to process.  DataSetName is required in order to attach curation to the correct dataset.  There must be a matching YAML file with general specification for images in the dataset.  YYMMDD is needed as there may be > 1 curation record per dataset.
 
