@@ -5,7 +5,9 @@
 ```
 /records
    /working    # Records here are checked for syntax only
-   /to_submit  # Records here run through the full set of checks, including loading into test DB. A Jenkins job is used to load passing records from here into the KB.
+   /to_submit  # Records here run through the full set of checks, 
+                 including loading into test DB. A Jenkins job is used 
+                 to load passing records from here into the KB.
    /archive    # Submitted records are archived here
 ```
 
