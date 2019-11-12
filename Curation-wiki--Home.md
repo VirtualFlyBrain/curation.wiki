@@ -92,7 +92,7 @@ This columns are present in all records:
 
 - Expression pattern ([YAML spec](); [Example]()): Specify a driver using a FlyBase feature name. Submission of this curation record will create the expression pattern node if it does not already exist.
 - Split ([YAML spec](); [Example]()): Specify AD and DBD using FlyBase feature names.  Submission of this curation record will create the appropriate split expression pattern node if it does not already exist.
-- Anatomy ([YAML spec](); [Example]()): Specify Classification (IS_A) and reasons for classification; Optionally specify a driver.
+- Anatomy ([YAML spec](https://github.com/VirtualFlyBrain/curation/blob/master/records/anatomy_spec.yaml); [Example](https://github.com/VirtualFlyBrain/curation/blob/example_curation_records/records/working/anat_Shih2015_191010.tsv)): Specify Classification (IS_A) and reasons for classification; Optionally specify a driver.
 
 ### Curation record types for extending annotation on existing images:
 
