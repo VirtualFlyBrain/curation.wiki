@@ -79,7 +79,7 @@ Curators: [CP, DOS, RC]  # Need convention for this - all are converted to orcid
 
 #### Curation record types for adding new images:
 
-Core fields [YAML]() [Example]():
+Core fields ([YAML spec]()):
 
 This columns are present in all records:
 
@@ -90,13 +90,13 @@ This columns are present in all records:
   comments:
 ```
 
-Expression pattern [YAML]() [Example](): Specify a driver using a FlyBase feature name. Submission of this curation record will create the expression pattern node if it does not already exist.
-Split [YAML]() [Example](): Specify AD and DBD using FlyBase feature names.  Submission of this curation record will create the appropriate split expression pattern node if it does not already exist.
-Anatomy [YAML]() [Example](): Specify Classification (IS_A) and reasons for classification; Optionally specify a driver.
+- Expression pattern ([YAML spec](); [Example]()): Specify a driver using a FlyBase feature name. Submission of this curation record will create the expression pattern node if it does not already exist.
+- Split ([YAML spec](); [Example]()): Specify AD and DBD using FlyBase feature names.  Submission of this curation record will create the appropriate split expression pattern node if it does not already exist.
+- Anatomy ([YAML spec](); [Example]()): Specify Classification (IS_A) and reasons for classification; Optionally specify a driver.
 
 ### Curation record types for extending annotation on existing images:
 
-Split [YAML]() [Example](): 
+Free ([YAML spec](); [Example]()): 
 
 Subject name; Subject ID; Relation name; Object name
 
