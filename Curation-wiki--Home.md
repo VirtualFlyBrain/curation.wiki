@@ -48,8 +48,6 @@ Curation cards/tickets on the board follow a similar naming convention:
 
 Sources here are large-scale projects/data providers: FlyLight; FlyCircuit; L1EM; FAFB; FlyEM...
 
-## 
-
 ## DataSet naming convention:
 
 * short_form = surname of first author + year e.g. Berck2016.  Where  this  would => multiple datasets with the same name, extend with a single lower-case letter a, b, c etc as need.
@@ -60,7 +58,6 @@ Sources here are large-scale projects/data providers: FlyLight; FlyCircuit; L1EM
 Warning - this is an overview and may be out of date.  For the latest spec please see YAML spec files (linked below).
 
 Curation files are plain TSV or YAML files.  Ontology terms and FlyBase features are all specified by name.  Where fields take multiple entries, these are separated by a '|'.  VFB individuals (the structures depicted in images) are specified by a combination of name and ID. DataSets are referred by their short_form (e.g. Berck2016)
-
 
 
 ### DataSet curation
@@ -104,8 +101,8 @@ Split [YAML]() [Example]():
 Subject name; Subject ID; Relation name; Object name
 
 - The subject must an individual entity depicted in a VFB.  Name and ID are both required for safety.
-- The relation must be one of a standard set agreed for curation.  See documentation [TBA]()
-- The Object must be the name of an ontology term (typically FBbt - see relation documentation) or a FlyBase feature.
+- The relation must be one of a standard set agreed for curation.  See [Relations-guide](https://github.com/VirtualFlyBrain/curation/wiki/Relations-guide)
+- The Object must be the name of an ontology term (typically FBbt - see [relation documentation]((https://github.com/VirtualFlyBrain/curation/wiki/Relations-guide))) or a FlyBase feature.
 
 ### Image (depicted entity) naming convention
 
