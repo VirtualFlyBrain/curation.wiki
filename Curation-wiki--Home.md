@@ -13,7 +13,7 @@
 
 ## Pipeline tracking and reporting:
 
-We run a number of pipelines from external datasources.  We track progress of curation through these pipelines via reports generated nightly on []().
+We run a number of pipelines from external datasources.  We track progress of curation through these pipelines via reports generated nightly on [VFB_reporting_results](https://github.com/VirtualFlyBrain/VFB_reporting_results).
 
 *TBA: Details individual reporting files.*
 
