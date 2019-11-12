@@ -2,7 +2,11 @@
 
 ## Repository Overview:
 
-## Curation file naming convention
+## Curation file and ticket/card naming convention
+
+Curation progress is tracked via a the [DataSet staging board](https://github.com/orgs/VirtualFlyBrain/projects/6).
+
+Curation files and associated cards/tickets on the board follow the same naming convention:
 
 | Name | Example | Description | project board SOP |
 | --- | --- | --- | --- |
