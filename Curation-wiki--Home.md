@@ -4,22 +4,40 @@
 
 ```
 /records
-   /working    # Records here are checked for syntax only
-   /to_submit  # Records here run through the full set of checks, 
-                 including loading into test DB. A Jenkins job is used 
-                 to load passing records from here into the KB.
-   /archive    # Submitted records are archived here
+   relations_spec.yaml  # Specification of relations that are legal to use in curation
+   new_datasets/
+      ds_spec.yaml
+      working/    # Records here are checked for syntax only
+      to_submit/  # Records here run through the full set of checks, 
+                    including loading into test DB. A Jenkins job is used 
+                    to load passing records from here into the KB.
+   new_images/
+      common_fields_spec.yaml # Specification of fields that may be used in all new_image curation
+      anat_spec.yaml # Specification of fields for new anatomy image curation
+      split_spec.yaml # Specification of fields for new split image curation
+      ep_spec.yaml # Specification of fields for new expression pattern image curation
+      working/ 
+      to_submit/ 
+   new_metadata/
+      common_fields_spec.yaml
+      newmeta_spec.yaml
+      working/
+      to_submit/
+   archive/    # Archive submitted records here
+
 ```
 
 ## Pipeline tracking and reporting:
 
 We run a number of pipelines from external datasources.  We track progress of curation through these pipelines via reports generated nightly on [VFB_reporting_results](https://github.com/VirtualFlyBrain/VFB_reporting_results).
 
-*TBA: Details individual reporting files.*
+Details of individual reporting files may be found here: 
 
 ## Release cycle:
 
-Curation and images are staged for public release on our staging servers, following *ad hoc* runs of the VFB pipeline.  Following pipeline runs, new content should be searchable, queryable and browsable on v2a.virtualflybrain.org.  
+Curation and images are staged for public release on our staging servers, following *ad hoc*^ runs of the VFB pipeline.  Following pipeline runs, new content should be searchable, queryable and browsable on v2a.virtualflybrain.org.
+
+^ This may move to a regular cycle in the near future.
 
 ## Curation file and ticket/card naming convention
 
@@ -31,10 +49,10 @@ Curation progress is tracked via the [DataSet staging board](https://github.com/
  - YYMMDD is needed as there may be > 1 curation record per dataset.
 
 **Types:**
-  * Expression pattern (EP): Used to load new (single driver) expression pattern images.
-  * Split (Split): Used to load new split expression pattern images.;
-  * Anatomy (Anat): Used to load new anatomical images (e.g. a neuron o  
-  * Free (Free):  Used to extend annotation on existing images.
+  * Expression pattern (ep): Used to load new (single driver) expression pattern images.
+  * Split (split): Used to load new split expression pattern images.;
+  * Anatomy (anat): Used to load new anatomical images (e.g. a neuron o  
+  * New Metadata (nm):  Used to extend annotation on existing images.
 
 Curation cards/tickets on the board follow a similar naming convention:
 
@@ -57,10 +75,13 @@ Sources here are large-scale projects/data providers: FlyLight; FlyCircuit; L1EM
 
 Warning - this is an overview and may be out of date.  For the latest spec please see YAML spec files (linked below).
 
-Curation files are plain TSV or YAML files.  Ontology terms and FlyBase features are all specified by name.  Where fields take multiple entries, these are separated by a '|'.  VFB individuals (the structures depicted in images) are specified by a combination of name and ID. DataSets are referred by their short_form (e.g. Berck2016)
+Curation files are plain TSV or YAML files.  Ontology terms and FlyBase features are all specified by name.  Where fields take multiple entries, these are separated by a '|'.  VFB individuals (the structures depicted in images) are specified by internal VFB ID or external DB ID. DataSets are referred by their short_form (e.g. Berck2016)
 
+Some fields may optionally be specified in a YAML (.yaml) file. These are then applied to all rows in TSV (.tsv) file with the same name (ignoring extensions).
 
 ### DataSet curation
+
+[YAML spec](https://github.com/VirtualFlyBrain/curation/blob/master/records/new_datasets/ds_spec.yaml); [Example - tba]())
 
 ### Image curation
 
@@ -73,34 +94,29 @@ e.g.
 ```yaml
 dataset: Berck2016
 template: L1EM
-Imaging_type: TEM
-Curators: [CP, DOS, RC]  # Need convention for this - all are converted to orcids in DB
+imaging_type: TEM
+curators: [CP, DOS, RC]  # Need convention for this - all are converted to orcids in DB
 ```
 
 #### Curation record types for adding new images:
 
-Core fields ([YAML spec]()):
+ ([common_fields.yaml](https://github.com/VirtualFlyBrain/curation/blob/master/records/new_images/common_fields_spec.yaml)):
 
-This columns are present in all records:
 
-```
-  filename: 
-  PART_OF: 
-  XREFS:
-  comments:
-```
-
-- Expression pattern ([YAML spec](); [Example]()): Specify a driver using a FlyBase feature name. Submission of this curation record will create the expression pattern node if it does not already exist.
-- Split ([YAML spec](); [Example]()): Specify AD and DBD using FlyBase feature names.  Submission of this curation record will create the appropriate split expression pattern node if it does not already exist.
-- Anatomy ([YAML spec](https://github.com/VirtualFlyBrain/curation/blob/master/records/anatomy_spec.yaml); [Example](https://github.com/VirtualFlyBrain/curation/blob/example_curation_records/records/working/anat_Shih2015_191010.tsv)): Specify Classification (IS_A) and reasons for classification; Optionally specify a driver.
+- Expression pattern ([YAML spec](https://github.com/VirtualFlyBrain/curation/blob/master/records/new_images/ep_spec.yaml); [Example - TBA]()): Specify a driver using a FlyBase feature name. Submission of this curation record will create the expression pattern node if it does not already exist.
+- Split ([YAML spec](https://github.com/VirtualFlyBrain/curation/blob/master/records/new_images/split_spec.yaml); [Example - TBA]()): Specify AD and DBD using FlyBase feature names.  Submission of this curation record will create the appropriate split expression pattern node if it does not already exist.
+- Anatomy ([YAML spec](https://github.com/VirtualFlyBrain/curation/blob/master/records/new_images/anat_spec.yaml); [Example](https://github.com/VirtualFlyBrain/curation/blob/master/src/vfb/curation/test/resources/records/new_images/working/anat_Shih2015_191010.tsv)): Specify Classification (IS_A) and reasons for classification; Optionally specify a driver.
 
 ### Curation record types for extending annotation on existing images:
 
-Free ([YAML spec](); [Example]()): 
+NewMetadata ([YAML spec](https://github.com/VirtualFlyBrain/curation/blob/master/records/new_metadata/newmeta_spec.yaml); [Example](https://github.com/VirtualFlyBrain/curation/blob/master/src/vfb/curation/test/resources/records/new_metadata/to_submit/newmeta_Jovanovic2016_191106.tsv)): 
 
-Subject name; Subject ID; Relation name; Object name
+Add new metadata by specifying relationships:  subject, object, relation & optional comment/pub with evidence for relationship.  subject may be referred to by VFB id, or using some external ID.  Relation and object are referred to by name.  Relation must be one specified in [relations_spec.yaml](https://github.com/VirtualFlyBrain/curation/blob/master/records/relations_spec.yaml).
 
-- The subject must an individual entity depicted in a VFB.  Name and ID are both required for safety.
+- subject_external_db: VFB DataBase ID for external DB
+- subject_external_id: External ID for subject in database referred to 
+- subject_id: VFB ID of subject
+- subject_name: Optionally provide subject name for cross-check
 - The relation must be one of a standard set agreed for curation.  See [Relations-guide](https://github.com/VirtualFlyBrain/curation/wiki/Relations-guide)
 - The Object must be the name of an ontology term (typically FBbt - see [relation documentation]((https://github.com/VirtualFlyBrain/curation/wiki/Relations-guide))) or a FlyBase feature.
 
