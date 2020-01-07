@@ -105,7 +105,7 @@ curators: [CP, DOS, RC]  # Need convention for this - all are converted to orcid
 
 ### Curation record types for extending annotation on existing images:
 
-___STATUS__: working_
+___STATUS__: This works - please try it!_
 
 NewMetadata ([YAML spec](https://github.com/VirtualFlyBrain/curation/blob/master/records/new_metadata/newmeta_spec.yaml); [Example](https://github.com/VirtualFlyBrain/curation/blob/master/src/vfb/curation/test/resources/records/new_metadata/to_submit/newmeta_Jovanovic2016_191106.tsv)): 
 
