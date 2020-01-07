@@ -115,8 +115,8 @@ Add new metadata by specifying relationships:  subject, object, relation & optio
 - subject_external_id: External ID for subject in database referred to 
 - subject_id: VFB ID of subject
 - subject_name: Optionally provide subject name for cross-check
-- The relation must be one of a standard set agreed for curation.  See [Relations-guide](https://github.com/VirtualFlyBrain/curation/wiki/Relations-guide)
-- The Object must be the name of an ontology term (typically FBbt - see [relation documentation]((https://github.com/VirtualFlyBrain/curation/wiki/Relations-guide))) or a FlyBase feature.
+- The relation must be one of a standard set agreed for curation - see [relations_spec.yaml](https://github.com/VirtualFlyBrain/curation/blob/master/records/relations_spec.yaml)
+- The Object must be the name of an ontology term (typically FBbt) or a FlyBase feature - see [relations_spec.yaml](https://github.com/VirtualFlyBrain/curation/blob/master/records/relations_spec.yaml).
 
 #### Curation record types for adding new images:
 
