@@ -1,4 +1,6 @@
-# VFB  curation wiki - a home for VFB curation guidelines and SOPs.
+# VFB curation manual wiki 
+
+- a home for VFB curation guidelines and SOPs.
 
 ## Repository Overview:
 
