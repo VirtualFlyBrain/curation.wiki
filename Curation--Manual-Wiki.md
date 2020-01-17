@@ -107,7 +107,7 @@ curators: [CP, DOS, RC]  # Need convention for this - all are converted to orcid
 
 ___STATUS__: This works - please try it!_
 
-NewMetadata ([YAML spec](https://github.com/VirtualFlyBrain/curation/blob/master/records/new_metadata/newmeta_spec.yaml); [Example](https://github.com/VirtualFlyBrain/curation/blob/master/src/vfb/curation/test/resources/records/new_metadata/to_submit/newmeta_Jovanovic2016_191106.tsv)): 
+NewMetadata ([YAML spec](https://github.com/VirtualFlyBrain/curation/blob/master/records/new_metadata/newmeta_spec.yaml); [Example TSV](https://github.com/VirtualFlyBrain/curation/blob/master/src/vfb/curation/test/resources/records/new_metadata/to_submit/newmeta_Jovanovic2016_191106.tsv); [Example YAML](https://github.com/VirtualFlyBrain/curation/blob/master/src/vfb/curation/test/resources/records/new_metadata/to_submit/newmeta_Jovanovic2016_191106.yaml): 
 
 Add new metadata by specifying relationships:  subject, object, relation & optional comment/pub with evidence for relationship.  subject may be referred to by VFB id, or using some external ID.  Relation and object are referred to by name.  Relation must be one specified in [relations_spec.yaml](https://github.com/VirtualFlyBrain/curation/blob/master/records/relations_spec.yaml).
 
