@@ -127,7 +127,7 @@ Options for specifying object:
 OR
  - specify a type object with an FBbt name field only
 
-If the object field is present on 
+Order of precedence:  Xref over-rides VFBid.  Both over-ride object field as type name.
 
 #### Curation record types for adding new images:
 
